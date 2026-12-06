@@ -1,0 +1,17 @@
+name: Demoes reusable workflows from a central repository.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The Actions policy must allow this workflow and its nested actions.
+jobs:
+  caller_script:
+    name: Run script from caller repository
+    uses: sidm273/actions/.github/workflows/uv_run.yml@v0.1.0
+    with:
+      # Checkout defaults to the caller repository at its event ref/commit.
+      # Configure arguments inside the script or a Python wrapper.
+      script_path: ".github/scripts/hello.py"
