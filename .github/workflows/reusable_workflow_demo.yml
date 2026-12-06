@@ -1,4 +1,4 @@
-name: Demoes reusable workflows from a central repository.
+name: Demo of reusable workflows.
 
 on:
   workflow_dispatch:
@@ -6,7 +6,6 @@ on:
 permissions:
   contents: read
 
-# The Actions policy must allow this workflow and its nested actions.
 jobs:
   caller_script:
     name: Run script from caller repository
